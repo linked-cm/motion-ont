@@ -1,0 +1,446 @@
+@prefix motion: <https://linked.cm/ont/motion/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix former: <https://vocab.linked.cm/motion#> .
+
+# The motion ontology: classes and properties for authored motion records,
+# trigger details, closed record lists, the CSS-first ladder, capabilities,
+# runtimes, the runtime setting, and motion sites.
+#
+# Earlier Linked IRIs (https://vocab.linked.cm/motion#<term>) are recorded with
+# standard dcterms:replaces. Shapes live under https://linked.cm/shape/motion/
+# in @linked.cm/motion. No app, person, or internal tool is named here.
+
+<https://linked.cm/ont/motion/> a owl:Ontology ;
+  rdfs:label "Motion"@en ;
+  rdfs:comment "The vocabulary of motion for Linked apps: timelines, tracks, keyframes, segments, stagger sets, trigger details, capabilities, runtimes, rungs, thresholds, publish gates and motion sites."@en ;
+  vann:preferredNamespacePrefix "motion" ;
+  vann:preferredNamespaceUri "https://linked.cm/ont/motion/" .
+
+# ══ THE RECORD ════════════════════════════════════════════════════════════════
+
+motion:MotionTimeline a rdfs:Class ; rdfs:label "Motion timeline"@en ;
+  rdfs:comment "A single authored motion on one axis (time or scroll), grouping tracks and optional stagger sets without naming a runtime."@en ;
+  dcterms:replaces former:MotionTimeline .
+motion:MotionTrack a rdfs:Class ; rdfs:label "Motion track"@en ;
+  rdfs:comment "One animated property of one target element within a timeline, containing its keyframes and segments."@en ;
+  dcterms:replaces former:MotionTrack .
+motion:MotionKeyframe a rdfs:Class ; rdfs:label "Motion keyframe"@en ;
+  rdfs:comment "A single authored value at a normalized position (0 to 1) along a track."@en ;
+  dcterms:replaces former:MotionKeyframe .
+motion:MotionSegment a rdfs:Class ; rdfs:label "Motion segment"@en ;
+  rdfs:comment "The interpolation edge between two keyframes on a track, using either a tween or a spring."@en ;
+  dcterms:replaces former:MotionSegment .
+motion:MotionStaggerSet a rdfs:Class ; rdfs:label "Motion stagger set"@en ;
+  rdfs:comment "An ordered group of motion nodes whose starts are offset by a shared delay."@en ;
+  dcterms:replaces former:MotionStaggerSet .
+
+motion:nodeId a rdf:Property ; rdfs:label "node id"@en ;
+  rdfs:comment "The stable identifier of a motion record node within its document."@en ;
+  dcterms:replaces former:nodeId .
+motion:child a rdf:Property ; rdfs:label "child"@en ;
+  rdfs:comment "An ordered child node belonging to a timeline, track, stagger set, or trigger combination."@en ;
+  dcterms:replaces former:child .
+motion:scope a rdf:Property ; rdfs:label "scope"@en ;
+  rdfs:comment "The element or node scope that owns a motion timeline."@en ;
+  dcterms:replaces former:scope .
+motion:use a rdf:Property ; rdfs:label "use"@en ;
+  rdfs:comment "The host-declared motion use IRI describing why this timeline exists."@en ;
+  dcterms:replaces former:use .
+motion:targetPart a rdf:Property ; rdfs:label "target part"@en ;
+  rdfs:comment "An optional sub-part identifier inside the animated target or value."@en ;
+  dcterms:replaces former:targetPart .
+motion:preset a rdf:Property ; rdfs:label "preset"@en ;
+  rdfs:comment "An optional host-declared preset IRI that this timeline started from."@en ;
+  dcterms:replaces former:preset .
+motion:loop a rdf:Property ; rdfs:label "loop"@en ;
+  rdfs:comment "The declared MotionLoop IRI governing repetition and direction."@en ;
+  dcterms:replaces former:loop .
+motion:reduced a rdf:Property ; rdfs:label "reduced"@en ;
+  rdfs:comment "The declared ReducedMotionBehaviour IRI applied when reduced motion is preferred."@en ;
+  dcterms:replaces former:reduced .
+motion:reducedSignature a rdf:Property ; rdfs:label "reduced signature"@en ;
+  rdfs:comment "The approval signature recorded when a reduced-motion behaviour requires explicit sign-off."@en ;
+  dcterms:replaces former:reducedSignature .
+motion:axis a rdf:Property ; rdfs:label "axis"@en ;
+  rdfs:comment "The axis on which a timeline's normalized position runs (time or scroll)."@en ;
+  dcterms:replaces former:axis .
+motion:durationMs a rdf:Property ; rdfs:label "duration (ms)"@en ;
+  rdfs:comment "Total runtime of a time-axis timeline, in milliseconds."@en ;
+  dcterms:replaces former:durationMs .
+motion:scrollStart a rdf:Property ; rdfs:label "scroll start"@en ;
+  rdfs:comment "The scroll offset expression where a scroll-axis timeline begins."@en ;
+  dcterms:replaces former:scrollStart .
+motion:scrollEnd a rdf:Property ; rdfs:label "scroll end"@en ;
+  rdfs:comment "The scroll offset expression where a scroll-axis timeline finishes."@en ;
+  dcterms:replaces former:scrollEnd .
+motion:trigger a rdf:Property ; rdfs:label "trigger"@en ;
+  rdfs:comment "The closed record token naming what starts a timeline (or on-event when detailed by triggerDetail)."@en ;
+  dcterms:replaces former:trigger .
+motion:targetNodeId a rdf:Property ; rdfs:label "target node id"@en ;
+  rdfs:comment "The identifier of the element or object node animated by a track."@en ;
+  dcterms:replaces former:targetNodeId .
+motion:propertyShape a rdf:Property ; rdfs:label "property shape"@en ;
+  rdfs:comment "The property IRI or shape identifier animated by a track."@en ;
+  dcterms:replaces former:propertyShape .
+motion:position a rdf:Property ; rdfs:label "position"@en ;
+  rdfs:comment "A keyframe's normalized progress along its timeline, from 0 to 1."@en ;
+  dcterms:replaces former:position .
+motion:value a rdf:Property ; rdfs:label "value"@en ;
+  rdfs:comment "The serialized value held at a keyframe."@en ;
+  dcterms:replaces former:value .
+motion:provenance a rdf:Property ; rdfs:label "provenance"@en ;
+  rdfs:comment "The closed record token indicating whether a keyframe was authored by a person, AI, catalog, or import."@en ;
+  dcterms:replaces former:provenance .
+motion:fromKeyframe a rdf:Property ; rdfs:label "from keyframe"@en ;
+  rdfs:comment "The starting keyframe of a motion segment."@en ;
+  dcterms:replaces former:fromKeyframe .
+motion:toKeyframe a rdf:Property ; rdfs:label "to keyframe"@en ;
+  rdfs:comment "The ending keyframe of a motion segment."@en ;
+  dcterms:replaces former:toKeyframe .
+motion:interpolation a rdf:Property ; rdfs:label "interpolation"@en ;
+  rdfs:comment "The interpolation family used by a segment (tween or spring)."@en ;
+  dcterms:replaces former:interpolation .
+motion:tweenPreset a rdf:Property ; rdfs:label "tween preset"@en ;
+  rdfs:comment "The closed tween role token naming a segment's timing character."@en ;
+  dcterms:replaces former:tweenPreset .
+motion:springStiffness a rdf:Property ; rdfs:label "spring stiffness"@en ;
+  rdfs:comment "The Hooke stiffness constant of a spring segment."@en ;
+  dcterms:replaces former:springStiffness .
+motion:springDamping a rdf:Property ; rdfs:label "spring damping"@en ;
+  rdfs:comment "The viscous damping coefficient of a spring segment."@en ;
+  dcterms:replaces former:springDamping .
+motion:springMass a rdf:Property ; rdfs:label "spring mass"@en ;
+  rdfs:comment "The mass value of a spring segment."@en ;
+  dcterms:replaces former:springMass .
+motion:feel a rdf:Property ; rdfs:label "feel"@en ;
+  rdfs:comment "An optional declared feel IRI describing a segment's easing or spring character."@en ;
+  dcterms:replaces former:feel .
+motion:easing a rdf:Property ; rdfs:label "easing"@en ;
+  rdfs:comment "A custom easing expression (such as a cubic-bezier) for a tween segment."@en ;
+  dcterms:replaces former:easing .
+motion:delay a rdf:Property ; rdfs:label "delay"@en ;
+  rdfs:comment "The per-member start offset in milliseconds for a stagger set."@en ;
+  dcterms:replaces former:delay .
+
+# ══ THE TRIGGER DETAIL ═══════════════════════════════════════════════════════
+
+motion:TriggerDetail a rdfs:Class ; rdfs:label "Trigger detail"@en ;
+  rdfs:comment "Optional trigger rules attached to a timeline when a single motion:trigger token is not enough."@en ;
+  dcterms:replaces former:TriggerDetail .
+motion:TriggerCombination a rdfs:Class ; rdfs:label "Trigger combination"@en ;
+  rdfs:comment "A logical group of trigger events or conditions combined with any, all, none, or sequence."@en ;
+  dcterms:replaces former:TriggerCombination .
+motion:TriggerEvent a rdfs:Class ; rdfs:label "Trigger event"@en ;
+  rdfs:comment "A single host-declared event reference and the node target listened to inside a trigger detail."@en ;
+  dcterms:replaces former:TriggerEvent .
+motion:TriggerCondition a rdfs:Class ; rdfs:label "Trigger condition"@en ;
+  rdfs:comment "A host-declared condition with ordered values that must hold for a trigger or event to fire."@en ;
+  dcterms:replaces former:TriggerCondition .
+
+motion:triggerDetail a rdf:Property ; rdfs:label "trigger detail"@en ;
+  dcterms:replaces former:triggerDetail ;
+  rdfs:comment "On a timeline: what starts it, when more than a motion:trigger token says."@en .
+motion:startsWhen a rdf:Property ; rdfs:label "starts when"@en ;
+  dcterms:replaces former:startsWhen ;
+  rdfs:comment "The combination of events that starts the timeline."@en .
+motion:onlyIf a rdf:Property ; rdfs:label "only if"@en ;
+  dcterms:replaces former:onlyIf ;
+  rdfs:comment "The combination of conditions that must hold when it starts."@en .
+motion:triggerAction a rdf:Property ; rdfs:label "trigger action"@en ;
+  dcterms:replaces former:triggerAction ;
+  rdfs:comment "What starting does to the timeline: play, reverse, toggle, restart, seek, pause."@en .
+motion:seekPosition a rdf:Property ; rdfs:label "seek position"@en ;
+  dcterms:replaces former:seekPosition ;
+  rdfs:comment "Where a seek goes, normalized 0–1."@en .
+motion:combines a rdf:Property ; rdfs:label "combines"@en ;
+  dcterms:replaces former:combines ;
+  rdfs:comment "How a combination's members combine: any, all, none, or in sequence."@en .
+motion:withinMs a rdf:Property ; rdfs:label "within (ms)"@en ;
+  dcterms:replaces former:withinMs ;
+  rdfs:comment "A sequence's window: every member happens inside it, in order."@en .
+motion:combinationName a rdf:Property ; rdfs:label "combination name"@en ;
+  rdfs:comment "An optional human-readable label for a named trigger combination."@en ;
+  dcterms:replaces former:combinationName .
+motion:eventSource a rdf:Property ; rdfs:label "event source"@en ;
+  dcterms:replaces former:eventSource ;
+  rdfs:comment "The event, by the IRI a host declares it under."@en .
+motion:listenTo a rdf:Property ; rdfs:label "listen to"@en ;
+  dcterms:replaces former:listenTo ;
+  rdfs:comment "Whose event: self, parent, page, or a node (motion:listenNodeId)."@en .
+motion:listenNodeId a rdf:Property ; rdfs:label "listen node id"@en ;
+  rdfs:comment "The specific target node identifier when listenTo is set to node."@en ;
+  dcterms:replaces former:listenNodeId .
+motion:conditionKind a rdf:Property ; rdfs:label "condition kind"@en ;
+  dcterms:replaces former:conditionKind ;
+  rdfs:comment "The condition, by the IRI a host declares it under."@en .
+motion:conditionValue a rdf:Property ; rdfs:label "condition value"@en ;
+  dcterms:replaces former:conditionValue ;
+  rdfs:comment "A condition's value, one per item, in order."@en .
+motion:eventCondition a rdf:Property ; rdfs:label "event condition"@en ;
+  dcterms:replaces former:eventCondition ;
+  rdfs:comment "A condition that qualifies the event itself (which key)."@en .
+
+# ══ DECLARATION TERMS ═════════════════════════════════════════════════════════
+
+motion:MotionRecordToken a rdfs:Class ; rdfs:label "Motion record token"@en ;
+  rdfs:comment "A closed string value permitted in one of the motion record's token fields."@en ;
+  dcterms:replaces former:MotionRecordToken .
+motion:MotionLoop a rdfs:Class ; rdfs:label "Motion loop"@en ;
+  rdfs:comment "A declared loop behaviour specifying iteration count and playback direction."@en ;
+  dcterms:replaces former:MotionLoop .
+motion:ReducedMotionBehaviour a rdfs:Class ; rdfs:label "Reduced motion behaviour"@en ;
+  rdfs:comment "A declared policy for how a motion behaves when reduced motion is requested."@en ;
+  dcterms:replaces former:ReducedMotionBehaviour .
+motion:MotionRung a rdfs:Class ; rdfs:label "Motion rung"@en ;
+  rdfs:comment "One rung of the CSS-first motion ladder (CSS, CSS-plus, or runtime)."@en ;
+  dcterms:replaces former:MotionRung .
+motion:MotionThreshold a rdfs:Class ; rdfs:label "Motion threshold"@en ;
+  rdfs:comment "A declared property of an authored motion that forces it up to a higher rung."@en ;
+  dcterms:replaces former:MotionThreshold .
+motion:MotionTriggerGroup a rdfs:Class ; rdfs:label "Motion trigger group"@en ;
+  rdfs:comment "A trigger family declaring its floor rung, reduced-motion source, and still-version obligation."@en ;
+  dcterms:replaces former:MotionTriggerGroup .
+motion:PublishGate a rdfs:Class ; rdfs:label "Publish gate"@en ;
+  rdfs:comment "A declared check that blocks publishing when a required motion condition is unmet."@en ;
+  dcterms:replaces former:PublishGate .
+motion:MotionCapability a rdfs:Class ; rdfs:label "Motion capability"@en ;
+  rdfs:comment "A motion capability (such as scroll-linked or layout projection) matched against rungs and runtimes."@en ;
+  dcterms:replaces former:MotionCapability .
+motion:MotionRuntime a rdfs:Class ; rdfs:label "Motion runtime"@en ;
+  rdfs:comment "A playback runtime or detection-only library with its covered capabilities, size, licence, and adapter form."@en ;
+  dcterms:replaces former:MotionRuntime .
+motion:ImportNeed a rdfs:Class ; rdfs:label "Import need"@en ;
+  rdfs:comment "A mapping from a library import pattern found in source code to the capability it requires."@en ;
+  dcterms:replaces former:ImportNeed .
+motion:TriggerDetailToken a rdfs:Class ; rdfs:label "Trigger detail token"@en ;
+  rdfs:comment "A closed string value permitted in one of the trigger detail's token fields."@en ;
+  dcterms:replaces former:TriggerDetailToken .
+motion:MotionRuntimeSetting a rdfs:Class ; rdfs:label "Motion runtime setting"@en ;
+  rdfs:comment "The editable setting selecting a project's motion runtime across declared policy levels."@en ;
+  dcterms:replaces former:MotionRuntimeSetting .
+
+motion:recordField a rdf:Property ; rdfs:label "record field"@en ;
+  rdfs:comment "The motion record property whose closed values a MotionRecordToken belongs to."@en ;
+  dcterms:replaces former:recordField .
+motion:hostMayOmit a rdf:Property ; rdfs:label "host may omit"@en ;
+  dcterms:replaces former:hostMayOmit ;
+  rdfs:comment "A record token a host need not give meaning to: one added after hosts were written, which an older host does not offer."@en .
+motion:detailField a rdf:Property ; rdfs:label "detail field"@en ;
+  rdfs:comment "The trigger-detail field name whose closed values a TriggerDetailToken belongs to."@en ;
+  dcterms:replaces former:detailField .
+motion:recordToken a rdf:Property ; rdfs:label "record token"@en ;
+  rdfs:comment "The exact string token stored in a record or trigger-detail field."@en ;
+  dcterms:replaces former:recordToken .
+motion:iterationCount a rdf:Property ; rdfs:label "iteration count"@en ;
+  rdfs:comment "How many times a loop repeats: either a positive integer or \"infinite\"."@en ;
+  dcterms:replaces former:iterationCount .
+motion:direction a rdf:Property ; rdfs:label "direction"@en ;
+  rdfs:comment "Playback direction of a loop (normal, alternate, reverse, or alternate-reverse)."@en ;
+  dcterms:replaces former:direction .
+motion:requiresSignature a rdf:Property ; rdfs:label "requires signature"@en ;
+  rdfs:comment "True when a reduced-motion behaviour cannot be saved without an explicit approval signature."@en ;
+  dcterms:replaces former:requiresSignature .
+motion:runsAs a rdf:Property ; rdfs:label "runs as"@en ;
+  rdfs:comment "Plain description of the execution mechanism used by a ladder rung."@en ;
+  dcterms:replaces former:runsAs .
+motion:reducedMotionSource a rdf:Property ; rdfs:label "reduced-motion source"@en ;
+  rdfs:comment "Whether reduced motion is handled automatically by the platform or must be authored."@en ;
+  dcterms:replaces former:reducedMotionSource .
+motion:owesStillVersion a rdf:Property ; rdfs:label "owes a still version"@en ;
+  rdfs:comment "True when a motion must supply a still version before publishing."@en ;
+  dcterms:replaces former:owesStillVersion .
+motion:groupToken a rdf:Property ; rdfs:label "group token"@en ;
+  rdfs:comment "The record trigger token identifying a MotionTriggerGroup."@en ;
+  dcterms:replaces former:groupToken .
+motion:floorRung a rdf:Property ; rdfs:label "floor rung"@en ;
+  rdfs:comment "The lowest ladder rung able to express a trigger group before thresholds are checked."@en ;
+  dcterms:replaces former:floorRung .
+motion:providedBy a rdf:Property ; rdfs:label "provided by"@en ;
+  rdfs:comment "The origin or package identifier supplying a declared trigger group."@en ;
+  dcterms:replaces former:providedBy .
+motion:forcesRung a rdf:Property ; rdfs:label "forces rung"@en ;
+  rdfs:comment "The minimum ladder rung required whenever a threshold is crossed."@en ;
+  dcterms:replaces former:forcesRung .
+motion:testSignature a rdf:Property ; rdfs:label "test signature"@en ;
+  rdfs:comment "The rule identifier matching a threshold declaration to its evaluator predicate."@en ;
+  dcterms:replaces former:testSignature .
+motion:blocksPublish a rdf:Property ; rdfs:label "blocks publish"@en ;
+  rdfs:comment "True when failing a publish gate prevents publishing."@en ;
+  dcterms:replaces former:blocksPublish .
+motion:dischargedBy a rdf:Property ; rdfs:label "discharged by"@en ;
+  rdfs:comment "Plain explanation of what satisfies a publish gate."@en ;
+  dcterms:replaces former:dischargedBy .
+motion:owedWhen a rdf:Property ; rdfs:label "owed when"@en ;
+  rdfs:comment "The predicate condition under which a publish gate applies."@en ;
+  dcterms:replaces former:owedWhen .
+motion:cssRung a rdf:Property ; rdfs:label "CSS rung"@en ;
+  rdfs:comment "The CSS rung that can meet a capability, omitted when only a runtime can express it."@en ;
+  dcterms:replaces former:cssRung .
+motion:capability a rdf:Property ; rdfs:label "capability"@en ;
+  rdfs:comment "A MotionCapability IRI provided by a runtime or required by an import pattern."@en ;
+  dcterms:replaces former:capability .
+motion:bundleKb a rdf:Property ; rdfs:label "bundle (KB)"@en ;
+  rdfs:comment "A runtime adapter's guarded bundle size in kilobytes (0 for detection-only libraries)."@en ;
+  dcterms:replaces former:bundleKb .
+motion:transferKb a rdf:Property ; rdfs:label "transfer (KB)"@en ;
+  rdfs:comment "Estimated download size of a runtime in kilobytes, minified and gzipped for fair comparison across runtimes."@en ;
+  dcterms:replaces former:transferKb .
+motion:shortName a rdf:Property ; rdfs:label "short name"@en ;
+  rdfs:comment "A concise display name for a runtime in tight UI spaces where the full name is longer than needed."@en ;
+  dcterms:replaces former:shortName .
+motion:reducedMotionHandling a rdf:Property ; rdfs:label "reduced-motion handling"@en ;
+  rdfs:comment "Plain description of how a runtime respects reduced-motion preferences."@en ;
+  dcterms:replaces former:reducedMotionHandling .
+motion:licence a rdf:Property ; rdfs:label "licence"@en ;
+  rdfs:comment "SPDX licence identifier for a motion runtime."@en ;
+  dcterms:replaces former:licence .
+motion:generatedPerPage a rdf:Property ; rdfs:label "generated per page"@en ;
+  rdfs:comment "True when a runtime is emitted directly per page with no external package import."@en ;
+  dcterms:replaces former:generatedPerPage .
+motion:adapterEntry a rdf:Property ; rdfs:label "adapter entry"@en ;
+  rdfs:comment "The module specifier implementing the runtime adapter contract for a runtime."@en ;
+  dcterms:replaces former:adapterEntry .
+motion:noAdapterYet a rdf:Property ; rdfs:label "no adapter yet"@en ;
+  rdfs:comment "Plain explanation for a detection-only runtime that has no playable adapter yet."@en ;
+  dcterms:replaces former:noAdapterYet .
+motion:declaredByPackage a rdf:Property ; rdfs:label "declared by package"@en ;
+  rdfs:comment "The npm package name that contributed a runtime declaration."@en ;
+  dcterms:replaces former:declaredByPackage .
+motion:detectPackage a rdf:Property ; rdfs:label "detect package"@en ;
+  rdfs:comment "An npm package name whose presence in a project indicates the runtime is used."@en ;
+  dcterms:replaces former:detectPackage .
+motion:detectImport a rdf:Property ; rdfs:label "detect import"@en ;
+  rdfs:comment "An import specifier or named symbol whose use indicates the runtime is active."@en ;
+  dcterms:replaces former:detectImport .
+motion:importNeeds a rdf:Property ; rdfs:label "import needs"@en ;
+  rdfs:comment "Links a runtime to an ImportNeed entry mapping an import pattern to a capability."@en ;
+  dcterms:replaces former:importNeeds .
+motion:importPattern a rdf:Property ; rdfs:label "import pattern"@en ;
+  rdfs:comment "The import specifier or symbol pattern matched when scanning project code."@en ;
+  dcterms:replaces former:importPattern .
+motion:settingKey a rdf:Property ; rdfs:label "setting key"@en ;
+  rdfs:comment "The dotted setting key used to store and resolve the motion runtime setting."@en ;
+  dcterms:replaces former:settingKey .
+
+# ══ MOTION SITES & DIALS ══════════════════════════════════════════════════════
+
+motion:MotionSite a rdfs:Class ; rdfs:label "Motion site"@en ;
+  rdfs:comment "A declared place where a runtime writes motion in project source code, with its target, timing, loop rule, and dials."@en ;
+  dcterms:replaces former:MotionSite .
+motion:ToggleWords a rdfs:Class ; rdfs:label "Toggle words"@en ;
+  rdfs:comment "The plain off and on labels displayed for a boolean motion dial."@en ;
+  dcterms:replaces former:ToggleWords .
+
+motion:runtime a rdf:Property ; rdfs:label "runtime"@en ;
+  rdfs:comment "The MotionRuntime IRI that owns a declared motion site."@en ;
+  dcterms:replaces former:runtime .
+motion:siteKind a rdf:Property ; rdfs:label "site kind"@en ;
+  rdfs:comment "How the site appears in code: call, construct, jsx, hook, or frame-loop."@en ;
+  dcterms:replaces former:siteKind .
+motion:siteName a rdf:Property ; rdfs:label "site name"@en ;
+  rdfs:comment "The call, component, constructor, hook, or loop identifier matched for a site."@en ;
+  dcterms:replaces former:siteName .
+motion:receiver a rdf:Property ; rdfs:label "receiver"@en ;
+  rdfs:comment "The factory call name whose returned value receives a chained method site."@en ;
+  dcterms:replaces former:receiver .
+motion:elementBy a rdf:Property ; rdfs:label "element by"@en ;
+  rdfs:comment "Rule saying which element a site moves (jsx, argument:N, option:KEY, receiver, tag:NAME, or body)."@en ;
+  dcterms:replaces former:elementBy .
+motion:optionsAt a rdf:Property ; rdfs:label "options at"@en ;
+  rdfs:comment "Rule saying where a site's options object lives (argument:N, last-object, props, or none)."@en ;
+  dcterms:replaces former:optionsAt .
+motion:starts a rdf:Property ; rdfs:label "starts"@en ;
+  rdfs:comment "Plain words describing what starts a site's motion by default."@en ;
+  dcterms:replaces former:starts .
+motion:ends a rdf:Property ; rdfs:label "ends"@en ;
+  rdfs:comment "Plain words describing when a site's motion ends by default."@en ;
+  dcterms:replaces former:ends .
+motion:startWhen a rdf:Property ; rdfs:label "start when"@en ;
+  rdfs:comment "An option-conditional override specifying when a site starts, ends, and how long it runs."@en ;
+  dcterms:replaces former:startWhen .
+motion:lengthPath a rdf:Property ; rdfs:label "length path"@en ;
+  rdfs:comment "Dotted path inside a site's options object holding the motion duration."@en ;
+  dcterms:replaces former:lengthPath .
+motion:lengthUnit a rdf:Property ; rdfs:label "length unit"@en ;
+  rdfs:comment "The time unit (s or ms) for the value found at lengthPath."@en ;
+  dcterms:replaces former:lengthUnit .
+motion:lengthWords a rdf:Property ; rdfs:label "length words"@en ;
+  rdfs:comment "Plain words describing a site's duration when no single numeric option represents it."@en ;
+  dcterms:replaces former:lengthWords .
+motion:loopWhen a rdf:Property ; rdfs:label "loop when"@en ;
+  rdfs:comment "An option-value condition indicating when a site repeats indefinitely."@en ;
+  dcterms:replaces former:loopWhen .
+motion:alwaysLoops a rdf:Property ; rdfs:label "always loops"@en ;
+  rdfs:comment "True for a motion site (such as a frame loop) that never stops on its own."@en ;
+  dcterms:replaces former:alwaysLoops .
+motion:optionPath a rdf:Property ; rdfs:label "option path"@en ;
+  rdfs:comment "Dotted path identifying an option inside a site's options object."@en ;
+  dcterms:replaces former:optionPath .
+motion:optionValue a rdf:Property ; rdfs:label "option value"@en ;
+  rdfs:comment "The literal value that matches a loopWhen condition."@en ;
+  dcterms:replaces former:optionValue .
+motion:dial a rdf:Property ; rdfs:label "dial"@en ;
+  rdfs:comment "Links a motion site to an editable control (slider, stepper, toggle, choice, or text) for one option path."@en ;
+  dcterms:replaces former:dial .
+motion:unit a rdf:Property ; rdfs:label "unit"@en ;
+  rdfs:comment "Display unit shown beside a dial value."@en ;
+  dcterms:replaces former:unit .
+motion:control a rdf:Property ; rdfs:label "control"@en ;
+  rdfs:comment "The input control kind suited to a dial (slider, stepper, toggle, choice, or text)."@en ;
+  dcterms:replaces former:control .
+motion:min a rdf:Property ; rdfs:label "min"@en ;
+  rdfs:comment "Minimum numeric value suggested for a dial control."@en ;
+  dcterms:replaces former:min .
+motion:max a rdf:Property ; rdfs:label "max"@en ;
+  rdfs:comment "Maximum numeric value suggested for a dial control."@en ;
+  dcterms:replaces former:max .
+motion:step a rdf:Property ; rdfs:label "step"@en ;
+  rdfs:comment "Numeric increment for a slider or stepper dial."@en ;
+  dcterms:replaces former:step .
+motion:choice a rdf:Property ; rdfs:label "choice"@en ;
+  rdfs:comment "One allowed option string for a choice dial."@en ;
+  dcterms:replaces former:choice .
+motion:lowWord a rdf:Property ; rdfs:label "low word"@en ;
+  rdfs:comment "Plain word labeling the low end of a slider dial."@en ;
+  dcterms:replaces former:lowWord .
+motion:highWord a rdf:Property ; rdfs:label "high word"@en ;
+  rdfs:comment "Plain word labeling the high end of a slider dial."@en ;
+  dcterms:replaces former:highWord .
+motion:defaultValue a rdf:Property ; rdfs:label "default value"@en ;
+  rdfs:comment "The library's default value as a person reads it when code omits the option."@en ;
+  dcterms:replaces former:defaultValue .
+motion:converterRole a rdf:Property ; rdfs:label "converter role"@en ;
+  rdfs:comment "The semantic role a dial plays when converting between alternative dynamics readings."@en ;
+  dcterms:replaces former:converterRole .
+motion:writtenPrecision a rdf:Property ; rdfs:label "written precision"@en ;
+  rdfs:comment "Decimal places kept when writing a converted dial value back into source code."@en ;
+  dcterms:replaces former:writtenPrecision .
+motion:offWord a rdf:Property ; rdfs:label "off word"@en ;
+  rdfs:comment "Plain label shown for a false value in ToggleWords."@en ;
+  dcterms:replaces former:offWord .
+motion:onWord a rdf:Property ; rdfs:label "on word"@en ;
+  rdfs:comment "Plain label shown for a true value in ToggleWords."@en ;
+  dcterms:replaces former:onWord .
+motion:reading a rdf:Property ; rdfs:label "reading"@en ;
+  rdfs:comment "Links a motion site to one way of viewing and editing the same underlying dynamics."@en ;
+  dcterms:replaces former:reading .
+motion:readingId a rdf:Property ; rdfs:label "reading id"@en ;
+  rdfs:comment "Stable identifier for a dynamics reading on a motion site."@en ;
+  dcterms:replaces former:readingId .
+motion:readingPath a rdf:Property ; rdfs:label "reading path"@en ;
+  rdfs:comment "A dotted option path shown when a dynamics reading is active."@en ;
+  dcterms:replaces former:readingPath .
+motion:readingsNote a rdf:Property ; rdfs:label "readings note"@en ;
+  rdfs:comment "Plain explanation of what switching between a site's dynamics readings does."@en ;
+  dcterms:replaces former:readingsNote .
+motion:readingsSubject a rdf:Property ; rdfs:label "readings subject"@en ;
+  rdfs:comment "Short noun naming what a site's dynamics readings describe (such as Spring)."@en ;
+  dcterms:replaces former:readingsSubject .
+motion:convertedBy a rdf:Property ; rdfs:label "converted by"@en ;
+  rdfs:comment "Identifier of the converter translating one dynamics reading into another."@en ;
+  dcterms:replaces former:convertedBy .
